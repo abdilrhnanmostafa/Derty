@@ -283,6 +283,43 @@
     .tile b { display: block; padding: 40px 6px; }
     @keyframes tileImgGlow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(255,205,90,.3)) drop-shadow(0 6px 8px rgba(0,0,0,.45)); } 50% { filter: drop-shadow(0 0 14px rgba(255,215,110,.75)) drop-shadow(0 6px 8px rgba(0,0,0,.45)); } }
     @media (prefers-reduced-motion: reduce) { .tile img { animation: none; } }
+
+    /* ===== المصحف الشريف ===== */
+    .quran2 { max-width: 1100px; padding-bottom: 12px; position: relative; }
+    .mb-info { display: flex; justify-content: space-between; gap: 8px; padding: 0 18px 8px; font-size: .82rem; color: #f5d742; font-weight: 800; text-shadow: 0 0 8px rgba(245,215,66,.4); }
+    .mb-wrap { position: relative; margin: 0 10px; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; border-radius: 18px; padding: 10px 0; background: radial-gradient(ellipse at 50% 40%, #145a2a, #072412); border: 1.5px solid #d4af37; box-shadow: 0 0 18px rgba(212,175,55,.4), inset 0 0 30px rgba(0,0,0,.45); }
+    .mb-wrap.zoomed { overflow: auto; justify-content: flex-start; align-items: flex-start; -webkit-overflow-scrolling: touch; }
+    .mb-book { position: relative; flex: none; direction: ltr; perspective: 2600px; background: #f1e4c0; box-shadow: 0 0 0 3px #5b3a16, 0 0 0 5px #d4af37, 0 12px 28px rgba(0,0,0,.6); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .mb-wrap.zoomed .mb-book { touch-action: auto; margin: 6px; }
+    .mb-page { position: absolute; top: 0; height: 100%; width: var(--pw); background: #f1e4c0; overflow: hidden; }
+    .mb-L { left: 0; display: none; } .mb-R { left: 0; }
+    .mb-book.dual .mb-L { display: block; } .mb-book.dual .mb-R { left: var(--pw); }
+    .mb-page img, .mb-face img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-drag: none; pointer-events: none; }
+    .mb-page img:not([src]), .mb-face img:not([src]) { visibility: hidden; }
+    .mb-page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(40,20,0,.5); opacity: var(--u, 0); }
+    .mb-leaf { position: absolute; top: 0; left: 0; height: 100%; width: var(--pw); transform-origin: 100% 50%; transform-style: preserve-3d; display: none; z-index: 20; will-change: transform; }
+    .mb-face { position: absolute; inset: 0; overflow: hidden; background: #f1e4c0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .mb-back { transform: rotateY(180deg); }
+    .mb-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--s, 0); background: linear-gradient(90deg, rgba(40,20,0,.1), rgba(40,20,0,.6)); }
+    .mb-book.dual::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--pw) - 20px); width: 40px; pointer-events: none; z-index: 30; background: linear-gradient(90deg, transparent, rgba(60,35,5,.38) 50%, transparent); }
+    .mb-loader { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #f5d742; font-weight: 800; background: radial-gradient(ellipse at 50% 30%, #1b5a2d, #0a2a14); text-align: center; padding: 10px; }
+    .mb-loader i { font-size: 2rem; filter: drop-shadow(0 0 8px rgba(255,205,90,.7)); }
+    .mb-bar { display: flex; align-items: center; gap: 10px; margin: 12px 14px 6px; }
+    .mb-btn { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #d4af37; background: rgba(10,40,20,.9); color: #f5e7c4; font-size: 1.05rem; cursor: pointer; box-shadow: 0 0 12px rgba(212,175,55,.5); }
+    .mb-btn:disabled { opacity: .35; }
+    .mb-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .mb-mid input[type=range] { width: 100%; accent-color: #d4af37; background: none; border: none; padding: 0; }
+    .mb-pageno { display: flex; align-items: center; justify-content: center; gap: 8px; color: #f5e7c4; font-size: .85rem; }
+    .mb-pageno input { flex: none; width: 70px; text-align: center; padding: 5px 6px; border-radius: 20px; background: rgba(255,255,255,.1); border: 1.5px solid #d4af37; color: #fff; font-family: 'Cairo', sans-serif; }
+    .mb-tools { display: flex; justify-content: center; gap: 10px; }
+    .mb-sheet { position: absolute; inset: 0; z-index: 60; background: linear-gradient(170deg, #0f3a1d, #08190d); display: flex; flex-direction: column; border-radius: 34px; }
+    .mb-sheet.hidden { display: none; }
+    .mb-list { flex: 1; overflow-y: auto; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .mb-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 18px; border: 1.5px solid rgba(212,175,55,.6); background: rgba(255,255,255,.06); color: #f5e7c4; font-family: 'Cairo', sans-serif; font-size: 1rem; cursor: pointer; text-align: right; }
+    .mb-row.cur { background: rgba(212,175,55,.25); border-color: #f5d742; }
+    .mb-row .n { flex: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: #17582a; color: #f5d742; font-weight: 800; font-size: .85rem; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+    .mb-row .t { flex: 1; font-weight: 800; color: #f5d742; } .mb-row .p { font-size: .8rem; color: #e8dcc0; }
+    .mb-empty { text-align: center; color: #b8a77a; padding: 30px 10px; font-size: .9rem; }
   </style>
 </head>
 <body>
@@ -376,6 +413,41 @@
   <div id="shamailPage" class="glass-card hidden"><div class="screen-header"><button class="back-btn backFromAdhkar"><i class="fas fa-arrow-right"></i></button><div class="screen-title">الشمائل المحمدية (كاملة)</div></div><div class="adhkar-page"><div class="content quran-text scroll-content" id="shamailContent"></div></div></div>
 
   <!-- البث المباشر (يحل محل قسم المناهج/الدورات) -->
+  <!-- ===== القرآن الكريم: المصحف الشريف بتقليب الصفحات ===== -->
+  <div id="quranScreen" class="screen2 quran2 hidden">
+    <div class="s2-head">
+      <button class="s2-back" id="backFromQuran" aria-label="رجوع"><i class="fas fa-chevron-left"></i></button>
+      <div class="s2-title"><i class="fas fa-book-quran"></i> المصحف الشريف</div>
+      <button class="stage-btn" id="mbIndexBtn"><i class="fas fa-list-ul"></i> الفهرس</button>
+    </div>
+    <div class="mb-info"><span id="mbSurah"></span><span id="mbJuz"></span></div>
+    <div class="mb-wrap" id="mbWrap">
+      <div class="mb-book single" id="mbBook">
+        <div class="mb-page mb-L" id="mbL"><img alt=""></div>
+        <div class="mb-page mb-R" id="mbR"><img alt=""></div>
+        <div class="mb-leaf" id="mbLeaf"><div class="mb-face mb-front"><img alt=""></div><div class="mb-face mb-back"><img alt=""></div></div>
+        <div class="mb-loader" id="mbLoader"><i class="fas fa-circle-notch fa-spin"></i><div id="mbLoaderText">جاري تحميل المصحف...</div><button class="stage-btn" id="mbRetry" style="display:none;">إعادة المحاولة</button></div>
+      </div>
+    </div>
+    <div class="mb-bar">
+      <button class="mb-btn" id="mbPrev" aria-label="الصفحة السابقة"><i class="fas fa-chevron-right"></i></button>
+      <div class="mb-mid">
+        <input type="range" id="mbRange" min="1" max="569" step="1" value="1" aria-label="الصفحة">
+        <div class="mb-pageno"><span>صفحة</span><input type="number" id="mbPageInput" min="1" max="569" inputmode="numeric"><span>من ٥٦٩</span></div>
+      </div>
+      <button class="mb-btn" id="mbNext" aria-label="الصفحة التالية"><i class="fas fa-chevron-left"></i></button>
+    </div>
+    <div class="mb-tools">
+      <button class="stage-btn" id="mbMark"><i class="far fa-star"></i> علامة</button>
+      <button class="stage-btn" id="mbZoom"><i class="fas fa-magnifying-glass-plus"></i> تكبير</button>
+    </div>
+    <div class="mb-sheet hidden" id="mbSheet">
+      <div class="s2-head"><button class="s2-back" id="mbSheetClose" aria-label="إغلاق"><i class="fas fa-xmark"></i></button><div class="s2-title">فهرس المصحف</div></div>
+      <div class="seg" id="mbTabs"><button data-t="surah" class="active">السور</button><button data-t="juz">الأجزاء</button><button data-t="marks">علاماتي</button></div>
+      <div class="mb-list" id="mbList"></div>
+    </div>
+  </div>
+
   <div id="liveScreen" class="screen2 live2 hidden">
     <div class="s2-head">
       <button class="s2-back" id="backFromLive" aria-label="رجوع"><i class="fas fa-chevron-left"></i></button>
@@ -414,8 +486,8 @@
   <div class="bottom-nav">
     <button class="nav-item" data-screen="home"><i class="fas fa-house"></i><span>الرئيسية</span></button>
     <button class="nav-item" data-screen="adhkar"><i class="fas fa-book-open"></i><span>الأذكار</span></button>
+    <button class="nav-item" data-screen="quran"><i class="fas fa-book-quran"></i><span>القرآن</span></button>
     <button class="nav-item" data-screen="live"><i class="fas fa-circle-play"></i><span>البث</span></button>
-    <button class="nav-item" data-screen="notifications"><div class="notification-badge"><i class="fas fa-bell"></i><span id="notifDot" class="nav-badge"></span></div><span>الإشعارات</span></button>
     <button class="nav-item" data-screen="profile"><i class="fas fa-user"></i><span>حسابي</span></button>
   </div>
 </div>
@@ -1120,6 +1192,256 @@
     if ((t.classList?.contains('v-cam') && !swapped && !wrap.classList.contains('no-screen')) || (t.classList?.contains('v-screen') && swapped)) wrap.classList.toggle('swapped');
   });
 
+
+  // ===== المصحف الشريف: عرض ملف PDF بتقليب الصفحات =====
+  const MUSHAF_PDF = 'mushaf.pdf';
+  // نجرّب عدة إصدارات من pdf.js (CDN) بالترتيب حتى ينجح أحدها
+  const PDFJS_BASES = ['https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/build/', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/', 'https://unpkg.com/pdfjs-dist@4.10.38/build/'];
+  const MB_TOTAL = 569, MB_RATIO = 910 / 1287;
+  const SURAHS = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+  const SURAH_PAGES = [1, 2, 45, 69, 95, 115, 136, 160, 169, 187, 199, 212, 225, 231, 237, 242, 255, 266, 277, 284, 294, 302, 311, 319, 329, 335, 345, 354, 364, 371, 377, 381, 383, 393, 399, 404, 410, 417, 422, 431, 439, 445, 451, 457, 460, 464, 468, 472, 477, 479, 482, 485, 487, 490, 493, 496, 499, 504, 507, 510, 513, 515, 516, 518, 520, 522, 524, 526, 529, 531, 533, 534, 537, 538, 540, 542, 544, 545, 547, 548, 550, 551, 552, 553, 554, 555, 556, 556, 557, 559, 559, 560, 561, 561, 562, 562, 563, 563, 564, 564, 565, 565, 566, 566, 566, 567, 567, 567, 568, 568, 568, 569, 569, 569];   // صفحة بداية كل سورة (مستخرجة من عناوين السور في الملف)
+  const JUZ_PAGES = [1,21,39,57,74,92,110,129,147,165,182,201,219,238,256,275,295,312,332,351,369,388,407,427,445,465,484,505,525,546];
+  ({14:15,15:17,17:21,18:23,26:46,28:58,29:67,30:78}) && Object.entries({14:15,15:17,17:21,18:23,26:46,28:58,29:67,30:78}).forEach(([j, sr]) => { JUZ_PAGES[j - 1] = SURAH_PAGES[sr - 1]; });
+  const JUZ_NAMES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+  const arNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const mb = { lib: null, pdf: null, loading: null, cur: 1, dual: false, pw: 300, zoom: 1, busy: false, ready: false, cache: new Map(), q: Promise.resolve(), tab: 'surah' };
+  const $mb = id => document.getElementById(id);
+  const mbStore = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  function mbSurahOf(page) { let r = 0; SURAH_PAGES.forEach((sp, i) => { if (sp <= page) r = i; }); return r; }
+  function mbJuzOf(page) { let r = 0; JUZ_PAGES.forEach((jp, i) => { if (jp <= page) r = i; }); return r; }
+
+  async function mbLoadPdf() {
+    if (mb.pdf) return;
+    if (mb.loading) return mb.loading;
+    mb.loading = (async () => {
+      const lt = $mb('mbLoaderText');
+      lt.textContent = 'جاري تحميل المصحف...';
+      if (!mb.lib) {
+        let lastErr = null;
+        for (const base of PDFJS_BASES) {
+          try { const lib = await import(base + 'pdf.min.mjs'); lib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs'; mb.lib = lib; break; }
+          catch (e) { lastErr = e; console.log('pdf.js load failed', base, e); }
+        }
+        if (!mb.lib) throw lastErr || new Error('pdf.js');
+      }
+      const res = await fetch(MUSHAF_PDF);
+      if (!res.ok) throw new Error('mushaf.pdf ' + res.status);
+      const total = +res.headers.get('Content-Length') || 0;
+      let data;
+      if (res.body && res.body.getReader) {
+        const rd = res.body.getReader(), chunks = []; let got = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; if (total) lt.textContent = 'جاري تحميل المصحف... ' + arNum(Math.round(got / total * 100)) + '٪'; }
+        data = new Uint8Array(got); let o = 0; chunks.forEach(c => { data.set(c, o); o += c.length; });
+      } else data = new Uint8Array(await res.arrayBuffer());
+      lt.textContent = 'جاري تجهيز الصفحات...';
+      mb.pdf = await mb.lib.getDocument({ data }).promise;
+    })();
+    try { await mb.loading; } finally { mb.loading = null; }
+  }
+
+  // رسم صفحة إلى صورة (مع لون ورق المصحف)
+  function mbRender(n) {
+    const css = Math.round(mb.pw * mb.zoom), dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const key = n + '@' + css + '@' + dpr;
+    const hit = mb.cache.get(key);
+    if (hit) { mb.cache.delete(key); mb.cache.set(key, hit); return hit.p; }
+    const entry = { url: null };
+    entry.p = mb.q = mb.q.catch(() => {}).then(async () => {
+      const page = await mb.pdf.getPage(n);
+      const v0 = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: Math.min(2200, Math.round(css * dpr)) / v0.width });
+      const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+      const ctx = c.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      ctx.globalCompositeOperation = 'multiply';
+      const g = ctx.createRadialGradient(c.width / 2, c.height / 2, c.width * .15, c.width / 2, c.height / 2, c.height * .75);
+      g.addColorStop(0, '#fbf2d6'); g.addColorStop(1, '#ecdcae');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      entry.url = URL.createObjectURL(blob);
+      return entry.url;
+    });
+    mb.cache.set(key, entry);
+    while (mb.cache.size > 18) { const k = mb.cache.keys().next().value, e = mb.cache.get(k); mb.cache.delete(k); if (e.url) URL.revokeObjectURL(e.url); }
+    return entry.p;
+  }
+  async function mbSetImg(img, n) {
+    if (!n || n < 1 || n > MB_TOTAL) { img.removeAttribute('src'); return; }
+    const url = await mbRender(n);
+    if (img.getAttribute('src') !== url) { img.src = url; try { await img.decode(); } catch (e) {} }
+  }
+
+  function mbRightPage(n) { n = Math.max(1, Math.min(MB_TOTAL, n)); return mb.dual ? (n % 2 ? n : n + 1 > MB_TOTAL ? n - 1 : n + 1) : n; }
+  function mbLeftPage(r) { return mb.dual ? (r + 1 <= MB_TOTAL ? r + 1 : 0) : 0; }
+
+  function mbUpdateUI() {
+    const r = mb.cur, l = mbLeftPage(r), shown = mb.dual && l ? Math.min(r, l) : r;
+    const si = mbSurahOf(mb.dual && l ? Math.max(r, l) : r), ji = mbJuzOf(r);
+    $mb('mbSurah').textContent = 'سورة ' + SURAHS[si];
+    $mb('mbJuz').textContent = 'الجزء ' + JUZ_NAMES[ji] + ' · صفحة ' + arNum(shown) + (mb.dual && l ? '–' + arNum(Math.max(r, l)) : '');
+    $mb('mbRange').value = shown; $mb('mbPageInput').value = shown;
+    const lastR = mb.dual ? (MB_TOTAL % 2 ? MB_TOTAL : MB_TOTAL - 1) : MB_TOTAL;
+    $mb('mbNext').disabled = mb.dual ? r + 2 > MB_TOTAL : r >= MB_TOTAL;
+    $mb('mbPrev').disabled = mb.dual ? r < 3 : r <= 1;
+    const marks = mbStore.get('dawha_mushaf_marks', []), on = marks.includes(shown);
+    $mb('mbMark').innerHTML = (on ? '<i class="fas fa-star" style="color:#f5d742"></i> علامة' : '<i class="far fa-star"></i> علامة');
+    mbStore.set('dawha_mushaf_last', shown);
+  }
+
+  async function mbShow(n) {
+    mb.cur = mbRightPage(n);
+    const r = mb.cur, l = mbLeftPage(r);
+    await Promise.all([mbSetImg($mb('mbR').querySelector('img'), r), mbSetImg($mb('mbL').querySelector('img'), l)]);
+    mbUpdateUI(); mbPrefetch();
+  }
+  function mbPrefetch() {
+    const step = mb.dual ? 2 : 1, c = mb.cur;
+    [c + step, c + step + (mb.dual ? 1 : 0), c - step, c - step + (mb.dual ? 1 : 0)].forEach(n => { if (n >= 1 && n <= MB_TOTAL) mbRender(n).catch(() => {}); });
+  }
+
+  function mbAnim(from, to, ms, fn) {
+    return new Promise(res => {
+      const t0 = performance.now();
+      (function f(t) {
+        const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        fn(from + (to - from) * e); k < 1 ? requestAnimationFrame(f) : res();
+      })(t0);
+    });
+  }
+  // dir = +1: الصفحة التالية (تُقلَّب الصفحة اليسرى إلى اليمين)، -1: السابقة
+  async function mbGo(dir) {
+    if (mb.busy || !mb.ready) return;
+    const R = $mb('mbR'), L = $mb('mbL'), leaf = $mb('mbLeaf');
+    const Ri = R.querySelector('img'), Li = L.querySelector('img');
+    const fi = leaf.querySelector('.mb-front img'), bi = leaf.querySelector('.mb-back img');
+    const cur = mb.cur;
+    let target;
+    if (mb.dual) { target = cur + 2 * dir; if (target < 1 || target > MB_TOTAL || (dir < 0 && cur < 3)) return; }
+    else { target = cur + dir; if (target < 1 || target > MB_TOTAL) return; }
+    mb.busy = true;
+    const paint = a => {
+      const s = Math.sin(Math.min(180, Math.abs(a)) * Math.PI / 180);
+      leaf.style.transform = 'rotateY(' + a + 'deg)';
+      leaf.style.setProperty('--s', (s * .9).toFixed(3));
+      (mb.dual ? (dir > 0 ? R : L) : R).style.setProperty('--u', (s * .45).toFixed(3));
+    };
+    try {
+      if (mb.dual && dir > 0) {                       // اليسرى تنقلب فوق اليمنى
+        await Promise.all([mbSetImg(Ri, target), mbSetImg(fi, cur + 1), mbSetImg(bi, target)]);
+        leaf.style.display = 'block'; paint(0);
+        // الصفحة اليمنى القديمة ما زالت تحت الورقة؟ نضعها تحت عبر إبقاء Ri على القديمة حتى النهاية
+        await mbAnim(0, 180, 720, paint);
+        await mbSetImg(Li, mbLeftPage(target));
+        R.style.setProperty('--u', 0);
+      } else if (mb.dual && dir < 0) {                // اليمنى تعود فوق اليسرى
+        await Promise.all([mbSetImg(Ri, target), mbSetImg(fi, target + 1), mbSetImg(bi, cur)]);
+        leaf.style.display = 'block'; paint(180);
+        await mbAnim(180, 0, 720, paint);
+        await mbSetImg(Li, mbLeftPage(target));
+      } else if (dir > 0) {                           // صفحة واحدة: تقلب للأمام
+        await Promise.all([mbSetImg(fi, cur), mbSetImg(Ri, target)]); bi.removeAttribute('src');
+        leaf.style.display = 'block'; paint(0);
+        await mbAnim(0, 100, 650, paint);
+      } else {                                        // صفحة واحدة: ترجع للخلف
+        await Promise.all([mbSetImg(fi, target)]); bi.removeAttribute('src');
+        leaf.style.display = 'block'; paint(100);
+        await mbAnim(100, 0, 650, paint);
+        await mbSetImg(Ri, target);
+      }
+    } catch (e) { console.log('flip', e); }
+    leaf.style.display = 'none'; R.style.setProperty('--u', 0); L.style.setProperty('--u', 0);
+    mb.cur = mb.dual ? target : target;
+    mb.busy = false;
+    mbUpdateUI(); mbPrefetch();
+  }
+
+  function mbLayout() {
+    const wrap = $mb('mbWrap'), book = $mb('mbBook');
+    const Wc = wrap.clientWidth, top = wrap.getBoundingClientRect().top;
+    const Hc = Math.max(320, window.innerHeight - top - 175);
+    mb.dual = Wc >= 820 && Hc >= 420;
+    let pw = Math.floor(Math.min((mb.dual ? Wc / 2 : Wc) - 14, Hc * MB_RATIO));
+    mb.pw = pw;
+    const z = mb.zoom, ph = Math.round(pw / MB_RATIO);
+    book.classList.toggle('dual', mb.dual); book.classList.toggle('single', !mb.dual);
+    book.style.setProperty('--pw', pw * z + 'px');
+    book.style.width = (mb.dual ? 2 : 1) * pw * z + 'px'; book.style.height = ph * z + 'px';
+    wrap.classList.toggle('zoomed', z > 1);
+    wrap.style.height = z > 1 ? Hc + 'px' : (ph + 20) + 'px';
+  }
+
+  let mbOpened = false, mbResizeT = null;
+  async function openMushaf() {
+    mbLayout();
+    if (mb.ready) { mbShow(mb.cur); return; }
+    const loader = $mb('mbLoader'); loader.style.display = 'flex'; $mb('mbRetry').style.display = 'none';
+    try {
+      await mbLoadPdf();
+      mb.ready = true;
+      const last = mbStore.get('dawha_mushaf_last', 1);
+      await mbShow(last);
+      loader.style.display = 'none';
+    } catch (e) {
+      console.log('mushaf', e);
+      $mb('mbLoaderText').textContent = 'تعذر تحميل المصحف. تأكد أن الملف mushaf.pdf مرفوع بجانب index.html وأن الاتصال يعمل.';
+      $mb('mbRetry').style.display = 'inline-block';
+    }
+  }
+  if (!mbOpened) {
+    mbOpened = true;
+    $mb('mbRetry')?.addEventListener('click', openMushaf);
+    $mb('mbNext')?.addEventListener('click', () => mbGo(1));
+    $mb('mbPrev')?.addEventListener('click', () => mbGo(-1));
+    $mb('mbRange')?.addEventListener('change', e => { if (mb.ready && !mb.busy) mbShow(+e.target.value); });
+    $mb('mbRange')?.addEventListener('input', e => { $mb('mbPageInput').value = e.target.value; });
+    $mb('mbPageInput')?.addEventListener('change', e => { const v = Math.max(1, Math.min(MB_TOTAL, parseInt(e.target.value) || 1)); if (mb.ready && !mb.busy) mbShow(v); });
+    $mb('mbZoom')?.addEventListener('click', () => {
+      mb.zoom = mb.zoom === 1 ? 2 : 1;
+      $mb('mbZoom').innerHTML = mb.zoom === 1 ? '<i class="fas fa-magnifying-glass-plus"></i> تكبير' : '<i class="fas fa-magnifying-glass-minus"></i> تصغير';
+      mbLayout(); if (mb.ready) mbShow(mb.cur);
+    });
+    $mb('mbMark')?.addEventListener('click', () => {
+      const shown = mb.dual && mbLeftPage(mb.cur) ? Math.min(mb.cur, mbLeftPage(mb.cur)) : mb.cur;
+      let marks = mbStore.get('dawha_mushaf_marks', []);
+      marks = marks.includes(shown) ? marks.filter(x => x !== shown) : marks.concat(shown).sort((a, b) => a - b);
+      mbStore.set('dawha_mushaf_marks', marks); mbUpdateUI();
+    });
+    // السحب: من اليسار لليمين = الصفحة التالية، والعكس
+    let sx = 0, sy = 0, st = 0;
+    const book = $mb('mbBook');
+    book?.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = Date.now(); });
+    book?.addEventListener('pointerup', e => {
+      if (mb.zoom > 1 || !mb.ready) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dy) < 80) { mbGo(dx > 0 ? 1 : -1); return; }
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - st < 300) {   // نقرة على الحافة
+        const r = book.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+        if (x < .28) mbGo(1); else if (x > .72) mbGo(-1);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if ($mb('quranScreen')?.classList.contains('hidden') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
+      if (e.key === 'ArrowLeft') mbGo(1); else if (e.key === 'ArrowRight') mbGo(-1);
+    });
+    window.addEventListener('resize', () => { clearTimeout(mbResizeT); mbResizeT = setTimeout(() => { if ($mb('quranScreen')?.classList.contains('hidden')) return; const d = mb.dual, w = mb.pw; mbLayout(); if (mb.ready && (d !== mb.dual || w !== mb.pw)) mbShow(mb.cur); }, 250); });
+    // الفهرس
+    function mbRenderList() {
+      const list = $mb('mbList'); list.innerHTML = '';
+      document.querySelectorAll('#mbTabs button').forEach(b => b.classList.toggle('active', b.dataset.t === mb.tab));
+      const row = (n, t, pg, cur) => { const b = document.createElement('button'); b.className = 'mb-row' + (cur ? ' cur' : ''); b.innerHTML = '<span class="n"></span><span class="t"></span><span class="p"></span>'; b.children[0].textContent = arNum(n); b.children[1].textContent = t; b.children[2].textContent = 'ص ' + arNum(pg); b.addEventListener('click', () => { $mb('mbSheet').classList.add('hidden'); if (mb.ready) mbShow(pg); }); list.appendChild(b); };
+      const here = mb.cur;
+      if (mb.tab === 'surah') { const cs = mbSurahOf(here); SURAHS.forEach((nm, i) => row(i + 1, 'سورة ' + nm, SURAH_PAGES[i], i === cs)); }
+      else if (mb.tab === 'juz') { const cj = mbJuzOf(here); JUZ_NAMES.forEach((nm, i) => row(i + 1, 'الجزء ' + nm, JUZ_PAGES[i], i === cj)); }
+      else { const marks = mbStore.get('dawha_mushaf_marks', []); if (!marks.length) list.innerHTML = '<div class="mb-empty">لا توجد علامات بعد. اضغط «علامة» أثناء القراءة لحفظ الصفحة.</div>'; marks.forEach((pg, i) => row(i + 1, 'سورة ' + SURAHS[mbSurahOf(pg)], pg, false)); }
+    }
+    $mb('mbIndexBtn')?.addEventListener('click', () => { mbRenderList(); $mb('mbSheet').classList.remove('hidden'); });
+    $mb('mbSheetClose')?.addEventListener('click', () => $mb('mbSheet').classList.add('hidden'));
+    document.querySelectorAll('#mbTabs button').forEach(b => b.addEventListener('click', () => { mb.tab = b.dataset.t; mbRenderList(); }));
+  }
+  document.getElementById('backFromQuran')?.addEventListener('click', () => switchScreen('home'));
+
   function startLivePolling() {
     stopLivePolling();
     renderLive();
@@ -1336,7 +1658,7 @@
   }
 
   function switchScreen(screen) {
-    const allScreens = ['loginScreen','levelsScreen','tablesScreen','homeScreen','adhkarPage','sunnahPage','shamailPage','profileScreen','editProfileScreen','settingsScreen','guidelinesScreen','privacyScreen','copyrightScreen','developerScreen','notificationsScreen','notificationDetailScreen','liveScreen'];
+    const allScreens = ['loginScreen','levelsScreen','tablesScreen','homeScreen','adhkarPage','sunnahPage','shamailPage','profileScreen','editProfileScreen','settingsScreen','guidelinesScreen','privacyScreen','copyrightScreen','developerScreen','notificationsScreen','notificationDetailScreen','liveScreen','quranScreen'];
     allScreens.forEach(id => { let el = document.getElementById(id); if(el) el.classList.add('hidden'); });
     if (screen !== 'live') stopLivePolling();
     document.getElementById('guidelinesContent').innerHTML = SUNNAH_FULL;
@@ -1352,6 +1674,7 @@
     else if(screen==='shamail') { document.getElementById('shamailContent').innerHTML = SHAMAIL_FULL; document.getElementById('shamailPage')?.classList.remove('hidden'); }
     else if(screen==='profile') { document.getElementById('profileName').innerText = currentUser?.user_metadata?.name || currentUser?.email || ''; document.getElementById('profileEmail').innerText = currentUser?.email || ''; document.getElementById('profileScreen')?.classList.remove('hidden'); }
     else if(screen==='live') { document.getElementById('liveScreen')?.classList.remove('hidden'); startLivePolling(); }
+    else if(screen==='quran') { if(!isBanned) { document.getElementById('quranScreen')?.classList.remove('hidden'); openMushaf(); } else switchScreen('login'); }
     else if(screen==='editProfile') { document.getElementById('editUserName').value = currentUser?.user_metadata?.name || ''; document.getElementById('editProfileScreen')?.classList.remove('hidden'); }
     else if(screen==='settings') { document.getElementById('notifToggle').classList.toggle('active',appSettings.notifications); document.getElementById('darkModeToggle').classList.toggle('active',appSettings.darkMode); document.getElementById('quranFontToggle').classList.toggle('active',appSettings.quranFont); document.getElementById('settingsScreen')?.classList.remove('hidden'); updatePushUI(); }
     else if(screen==='guidelines') document.getElementById('guidelinesScreen')?.classList.remove('hidden');
@@ -1361,7 +1684,7 @@
     else if(screen==='notifications') { markNotifsSeen(); loadNotifications(); document.getElementById('notificationsScreen')?.classList.remove('hidden'); }
     else if(screen==='notificationDetail') document.getElementById('notificationDetailScreen')?.classList.remove('hidden');
     document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-    const map = {home:'home', levels:'home', tables:'home', sunnah:'home', shamail:'home', adhkar:'adhkar', morning:'adhkar', evening:'adhkar', live:'live', notifications:'notifications', profile:'profile', editProfile:'profile', settings:'profile'};
+    const map = {home:'home', levels:'home', tables:'home', sunnah:'home', shamail:'home', adhkar:'adhkar', morning:'adhkar', evening:'adhkar', live:'live', quran:'quran', notifications:'home', profile:'profile', editProfile:'profile', settings:'profile'};
     if(map[screen]) document.querySelector(`[data-screen="${map[screen]}"]`)?.classList.add('active');
   }
 
@@ -1399,7 +1722,7 @@
   document.getElementById('backFromLive')?.addEventListener('click',()=>switchScreen('home'));
   document.getElementById('liveRefreshBtn')?.addEventListener('click',()=>{ liveCurrentUrl = null; stopWebrtcViewer(); renderLive(); });
   document.querySelectorAll('.backFromAdhkar').forEach(b=>b.addEventListener('click',()=>switchScreen('home')));
-  document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{ if(!currentUser) { showCustomAlert('الرجاء تسجيل الدخول أولاً'); return; } if(isBanned) return; const scr=btn.dataset.screen; if(['home','adhkar','live','profile','notifications'].includes(scr)) switchScreen(scr); }));
+  document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{ if(!currentUser) { showCustomAlert('الرجاء تسجيل الدخول أولاً'); return; } if(isBanned) return; const scr=btn.dataset.screen; if(['home','adhkar','quran','live','profile'].includes(scr)) switchScreen(scr); }));
   // بطاقات الشاشة الرئيسية
   document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{ if(!currentUser) { showCustomAlert('الرجاء تسجيل الدخول أولاً'); return; } if(isBanned) return; const g=el.dataset.go; if(g==='levels') renderLevels(); switchScreen(g); }));
   document.getElementById('homeProfileBtn')?.addEventListener('click',()=>{ if(currentUser && !isBanned) switchScreen('profile'); });
