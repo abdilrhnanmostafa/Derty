@@ -509,16 +509,7 @@
 
   <div id="profileScreen" class="glass-card hidden"><div style="text-align:center;"><div style="font-size:1.5rem;">﷽</div><h2>حسابي</h2></div><div class="profile-header"><div class="profile-avatar"><i class="fas fa-user"></i></div><div><h2 id="profileName">مستخدم</h2><p id="profileEmail"></p></div></div><button class="profile-btn" id="editProfileBtn">✏️ تعديل الملف</button><button class="profile-btn" id="settingsBtn">⚙️ الإعدادات</button><button class="profile-btn" id="guidelinesBtn">📘 الإرشادات</button><button class="profile-btn" id="privacyBtn">🔒 سياسة الخصوصية</button><button class="profile-btn" id="copyrightBtn">© حقوق النشر</button><button class="profile-btn" id="developerBtn">👨‍💻 المطور</button><button class="profile-btn-outline" id="logoutBtn2">🚪 تسجيل خروج</button><div class="footer-links"><span class="footer-link" id="privacyFooterLink">سياسة الخصوصية</span><span class="footer-link" id="copyrightFooterLink">حقوق النشر</span><span class="footer-link" id="developerFooterLink">المطور</span></div></div>
   <div id="editProfileScreen" class="glass-card hidden"><div class="screen-header"><button class="back-btn" id="backFromEditProfile"><i class="fas fa-arrow-right"></i></button><div class="screen-title">تعديل الملف</div></div><input type="text" id="editUserName" class="input-field" placeholder="الاسم"><button class="save-btn" id="saveProfileBtn">حفظ</button></div>
-  <div id="settingsScreen" class="glass-card hidden"><div class="screen-header"><button class="back-btn" id="backFromSettings"><i class="fas fa-arrow-right"></i></button><div class="screen-title">الإعدادات</div></div><div class="setting-item"><span>🔔 الإشعارات</span><div class="toggle-switch" id="notifToggle"></div></div><div class="setting-item"><span>🌙 الوضع الليلي</span><div class="toggle-switch" id="darkModeToggle"></div></div><div class="setting-item"><span>📖 خط القرآن</span><div class="toggle-switch" id="quranFontToggle"></div></div>
-  <div class="setting-item" style="flex-direction:column;align-items:stretch;gap:8px;"><span>🕌 المؤذن ومواقيت الصلاة</span><div style="background:#e8dcc8;color:#1b3b1d;border-radius:18px;padding:12px;">
-  <label for="adhanCity" style="font-weight:800;">المدينة</label><input id="adhanCity" class="input-field" value="Cairo" placeholder="مثال: Cairo" style="margin:6px 0;">
-  <label for="adhanCountry" style="font-weight:800;">الدولة</label><input id="adhanCountry" class="input-field" value="Egypt" placeholder="مثال: Egypt" style="margin:6px 0;">
-  <button class="save-btn" id="loadPrayerTimesBtn" style="margin-top:4px;">تحديث مواقيت الصلاة</button><div id="prayerTimesStatus" style="font-size:.78rem;margin:9px 0;text-align:center;">يتم تحميل المواقيت عند الاتصال بالإنترنت</div><div id="prayerTimesList" style="display:grid;grid-template-columns:1fr 1fr;gap:7px;"></div>
-  <div class="setting-item" style="padding:10px 0;"><span>🔊 تشغيل الأذان تلقائيًا</span><div class="toggle-switch" id="adhanEnabledToggle"></div></div>
-  <label for="adhanVolume" style="font-weight:800;">مستوى صوت الأذان: <span id="adhanVolumeValue">100%</span></label><input id="adhanVolume" type="range" min="0" max="100" value="100" style="width:100%;accent-color:#1b5e20;">
-  <audio id="adhanAudio" preload="auto" src="./adhan.mp3"></audio><button class="save-btn" id="testAdhanBtn" style="margin-top:8px;">▶ تجربة صوت الأذان</button>
-  <p style="font-size:.72rem;line-height:1.8;margin-top:10px;">التنبيه الصوتي في نسخة الويب يعمل أثناء فتح التطبيق. تشغيل الصوت والهاتف مقفل أو التطبيق مغلق يحتاج تطبيق أندرويد أصليًا وأذونات المنبه الدقيق والخدمة الخلفية.</p></div></div>
-  <div class="setting-item" style="flex-direction:column; align-items:stretch; gap:8px;"><span>📲 إشعارات الهاتف (تصلك والتطبيق مغلق)</span><span id="pushStatusText" style="font-size:0.75rem;"></span><button class="save-btn" id="pushToggleBtn" style="margin-top:0;">تفعيل</button></div></div>
+  <div id="settingsScreen" class="glass-card hidden"><div class="screen-header"><button class="back-btn" id="backFromSettings"><i class="fas fa-arrow-right"></i></button><div class="screen-title">الإعدادات</div></div><div class="setting-item"><span>🔔 الإشعارات</span><div class="toggle-switch" id="notifToggle"></div></div><div class="setting-item"><span>🌙 الوضع الليلي</span><div class="toggle-switch" id="darkModeToggle"></div></div><div class="setting-item"><span>📖 خط القرآن</span><div class="toggle-switch" id="quranFontToggle"></div></div><div class="setting-item" style="flex-direction:column; align-items:stretch; gap:8px;"><span>📲 إشعارات الهاتف (تصلك والتطبيق مغلق)</span><span id="pushStatusText" style="font-size:0.75rem;"></span><button class="save-btn" id="pushToggleBtn" style="margin-top:0;">تفعيل</button></div></div>
   <div id="guidelinesScreen" class="glass-card hidden"><div class="screen-header"><button class="back-btn" id="backFromGuidelines"><i class="fas fa-arrow-right"></i></button><div class="screen-title">الإرشادات</div></div><div class="scroll-content" id="guidelinesContent"></div></div>
   <div id="privacyScreen" class="glass-card hidden"><div class="screen-header"><button class="back-btn backFromPrivacy"><i class="fas fa-arrow-right"></i></button><div class="screen-title">سياسة الخصوصية</div></div><div class="content scroll-content" id="privacyContent"></div></div>
   <div id="copyrightScreen" class="glass-card hidden"><div class="screen-header"><button class="back-btn backFromCopyright"><i class="fas fa-arrow-right"></i></button><div class="screen-title">حقوق النشر</div></div><div class="content scroll-content" id="copyrightContent"></div></div>
@@ -695,58 +686,6 @@
   let userTasks = {};
   let currentLevel = 1;
   let appSettings = JSON.parse(localStorage.getItem('dawha_settings') || '{"notifications":true,"darkMode":false,"quranFont":true}');
-
-  // المؤذن ومواقيت الصلاة — تنبيه صوتي داخل صفحة الويب أثناء بقائها نشطة
-  const PRAYER_NAMES_AR = {Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
-  let prayerAlarmTimer = null;
-  function getAdhanSettings(){try{return JSON.parse(localStorage.getItem('dawha_adhan_settings')||'{"enabled":false,"volume":100,"city":"Cairo","country":"Egypt"}')}catch(e){return {enabled:false,volume:100,city:'Cairo',country:'Egypt'}}}
-  let adhanSettings=getAdhanSettings();
-  function saveAdhanSettings(){localStorage.setItem('dawha_adhan_settings',JSON.stringify(adhanSettings))}
-  function localDateKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-  function renderPrayerTimes(){
-    const box=document.getElementById('prayerTimesList'); if(!box)return;
-    let data; try{data=JSON.parse(localStorage.getItem('dawha_prayer_times')||'null')}catch(e){}
-    if(!data?.timings){box.innerHTML='<div style="grid-column:1/-1;text-align:center;">لا توجد مواقيت محفوظة بعد.</div>';return}
-    box.innerHTML=Object.entries(PRAYER_NAMES_AR).map(([k,n])=>`<div style="background:#fff8e7;border:1px solid #c9a64b;border-radius:12px;padding:9px;text-align:center;"><b>${n}</b><div dir="ltr" style="font-size:1.05rem;font-weight:800;">${String(data.timings[k]||'').slice(0,5)}</div></div>`).join('');
-    const st=document.getElementById('prayerTimesStatus');if(st)st.textContent=`مواقيت ${data.city}, ${data.country} — آخر تحديث: ${data.updated||'محفوظة'}`;
-  }
-  async function fetchPrayerTimes(){
-    const city=(document.getElementById('adhanCity')?.value||'Cairo').trim(),country=(document.getElementById('adhanCountry')?.value||'Egypt').trim();
-    if(!city||!country){showCustomAlert('يرجى إدخال المدينة والدولة.');return}
-    adhanSettings.city=city;adhanSettings.country=country;saveAdhanSettings();
-    const st=document.getElementById('prayerTimesStatus');if(st)st.textContent='جاري تحميل المواقيت...';
-    try{
-      const d=new Date(),date=`${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
-      const u=`https://api.aladhan.com/v1/timingsByCity/${date}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=5`;
-      const r=await fetch(u,{cache:'no-store'}),j=await r.json();if(!r.ok||j.code!==200||!j.data?.timings)throw Error('invalid response');
-      localStorage.setItem('dawha_prayer_times',JSON.stringify({timings:j.data.timings,city,country,updated:new Date().toLocaleString('ar-EG'),date:localDateKey()}));renderPrayerTimes();
-    }catch(e){if(st)st.textContent='تعذر التحديث؛ ستُستخدم آخر مواقيت محفوظة.';renderPrayerTimes();showCustomAlert('تعذر جلب المواقيت. تحقق من الإنترنت واسم المدينة والدولة.')}
-  }
-  function syncAdhanSettingsUI(){
-    const c=document.getElementById('adhanCity'),co=document.getElementById('adhanCountry');if(c)c.value=adhanSettings.city||'Cairo';if(co)co.value=adhanSettings.country||'Egypt';
-    document.getElementById('adhanEnabledToggle')?.classList.toggle('active',!!adhanSettings.enabled);
-    const v=document.getElementById('adhanVolume');if(v)v.value=adhanSettings.volume??100;
-    const t=document.getElementById('adhanVolumeValue');if(t)t.textContent=`${adhanSettings.volume??100}%`;renderPrayerTimes();
-  }
-  async function playAdhan(){
-    const a=document.getElementById('adhanAudio');if(!a)return;a.volume=Math.max(0,Math.min(1,(adhanSettings.volume??100)/100));a.currentTime=0;
-    try{await a.play()}catch(e){showCustomAlert('المتصفح منع التشغيل. اضغط تجربة صوت الأذان أولاً للسماح بالصوت.')}
-  }
-  function checkPrayerAlarm(){
-    if(!adhanSettings.enabled||document.hidden)return;
-    let saved;try{saved=JSON.parse(localStorage.getItem('dawha_prayer_times')||'null')}catch(e){}
-    if(!saved?.timings)return;
-    const now=new Date(),today=localDateKey(now),hm=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-    for(const [key,label] of Object.entries(PRAYER_NAMES_AR)){
-      if(String(saved.timings[key]||'').slice(0,5)!==hm)continue;
-      const alarmKey=`dawha_adhan_played_${today}_${key}`;if(localStorage.getItem(alarmKey))continue;
-      localStorage.setItem(alarmKey,'1');playAdhan();
-      if('Notification'in window&&Notification.permission==='granted'){try{new Notification(`حان الآن وقت صلاة ${label}`,{body:'حي على الصلاة',icon:'./icon-192.png'})}catch(e){}}
-    }
-  }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPrayerAlarm()});
-  function startPrayerAlarmChecker(){if(prayerAlarmTimer)clearInterval(prayerAlarmTimer);prayerAlarmTimer=setInterval(checkPrayerAlarm,15000)}
-
   let isBanned = false;
 
   function getCurrentDateKey() {
@@ -1861,7 +1800,7 @@
     else if(screen==='profile') { document.getElementById('profileName').innerText = currentUser?.user_metadata?.name || currentUser?.email || ''; document.getElementById('profileEmail').innerText = currentUser?.email || ''; document.getElementById('profileScreen')?.classList.remove('hidden'); }
     else if(screen==='live') { document.getElementById('liveScreen')?.classList.remove('hidden'); startLivePolling(); }
     else if(screen==='editProfile') { document.getElementById('editUserName').value = currentUser?.user_metadata?.name || ''; document.getElementById('editProfileScreen')?.classList.remove('hidden'); }
-    else if(screen==='settings') { document.getElementById('notifToggle').classList.toggle('active',appSettings.notifications); document.getElementById('darkModeToggle').classList.toggle('active',appSettings.darkMode); document.getElementById('quranFontToggle').classList.toggle('active',appSettings.quranFont); document.getElementById('settingsScreen')?.classList.remove('hidden'); syncAdhanSettingsUI(); updatePushUI(); }
+    else if(screen==='settings') { document.getElementById('notifToggle').classList.toggle('active',appSettings.notifications); document.getElementById('darkModeToggle').classList.toggle('active',appSettings.darkMode); document.getElementById('quranFontToggle').classList.toggle('active',appSettings.quranFont); document.getElementById('settingsScreen')?.classList.remove('hidden'); updatePushUI(); }
     else if(screen==='guidelines') document.getElementById('guidelinesScreen')?.classList.remove('hidden');
     else if(screen==='privacy') document.getElementById('privacyScreen')?.classList.remove('hidden');
     else if(screen==='copyright') document.getElementById('copyrightScreen')?.classList.remove('hidden');
@@ -1890,11 +1829,6 @@
     else await enablePush();
     updatePushUI();
   });
-  document.getElementById('adhanEnabledToggle')?.addEventListener('click',function(){adhanSettings.enabled=!adhanSettings.enabled;this.classList.toggle('active',adhanSettings.enabled);saveAdhanSettings();if(adhanSettings.enabled&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});if(adhanSettings.enabled)showCustomAlert('تم تفعيل متابعة مواقيت الصلاة أثناء تشغيل التطبيق.')});
-  document.getElementById('adhanVolume')?.addEventListener('input',function(){adhanSettings.volume=Number(this.value);saveAdhanSettings();const x=document.getElementById('adhanVolumeValue');if(x)x.textContent=`${this.value}%`});
-  document.getElementById('loadPrayerTimesBtn')?.addEventListener('click',fetchPrayerTimes);
-  document.getElementById('testAdhanBtn')?.addEventListener('click',playAdhan);
-
   document.getElementById('guidelinesBtn')?.addEventListener('click',()=>switchScreen('guidelines'));
   document.getElementById('privacyBtn')?.addEventListener('click',()=>switchScreen('privacy'));
   document.getElementById('copyrightBtn')?.addEventListener('click',()=>switchScreen('copyright'));
@@ -1928,7 +1862,6 @@
   function updateDateTime(){ let n=new Date(); document.getElementById('currentTime').innerHTML=`${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`; document.getElementById('gregorianDate').innerHTML=n.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}); try{ let h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(n); document.getElementById('hijriDate').innerHTML=h; }catch(e){ document.getElementById('hijriDate').innerHTML=`${n.getDate()} محرم 1446`; } }
   setInterval(updateDateTime,1000); updateDateTime();
   applyTheme();
-  startPrayerAlarmChecker();
   scheduleReminders();
 
   // تشغيل الصوت التذكاري للأيام العشر (مرة بعد دقيقة ثم كل ساعة حتى 27/5/2026 9ص)
