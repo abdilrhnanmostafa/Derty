@@ -400,7 +400,9 @@
 
   <div id="loginScreen" class="glass-card">
     <div style="text-align:center; margin-bottom:20px;"><div style="font-size:2rem;">﷽</div><h1>الدوحة المحمدية</h1><p style="color:#5a4328;">تسجيل الدخول</p></div>
-    <div id="loginForm"><input type="email" id="loginEmail" class="input-field" placeholder="البريد الإلكتروني" dir="ltr"><input type="password" id="loginPassword" class="input-field" placeholder="كلمة المرور" dir="ltr"><button class="save-btn" id="doLoginBtn">تسجيل الدخول</button><button class="profile-btn-outline" id="showRegisterBtn">إنشاء حساب</button></div>
+    <div id="loginForm"><input type="email" id="loginEmail" class="input-field" placeholder="البريد الإلكتروني" dir="ltr"><input type="password" id="loginPassword" class="input-field" placeholder="كلمة المرور" dir="ltr"><button class="save-btn" id="doLoginBtn">تسجيل الدخول</button><button class="profile-btn-outline" id="showRegisterBtn">إنشاء حساب</button><button type="button" id="showForgotBtn" style="background:none;border:none;color:#2e7d32;font-weight:bold;cursor:pointer;width:100%;padding:8px;font-family:inherit;text-decoration:underline;">نسيت كلمة المرور؟</button></div>
+    <div id="forgotForm" class="hidden"><p style="color:#5a4328;font-size:.9rem;text-align:center;margin-bottom:10px;">أدخل بريدك الإلكتروني وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p><input type="email" id="forgotEmail" class="input-field" placeholder="البريد الإلكتروني" dir="ltr"><button class="save-btn" id="doForgotBtn">إرسال رابط الاستعادة</button><button class="profile-btn-outline" id="forgotBackBtn">رجوع لتسجيل الدخول</button></div>
+    <div id="resetForm" class="hidden"><p style="color:#5a4328;font-size:.9rem;text-align:center;margin-bottom:10px;">اختر كلمة مرور جديدة لحسابك.</p><input type="password" id="newPassword" class="input-field" placeholder="كلمة المرور الجديدة" dir="ltr" autocomplete="new-password"><input type="password" id="newPassword2" class="input-field" placeholder="تأكيد كلمة المرور" dir="ltr" autocomplete="new-password"><button class="save-btn" id="doResetBtn">حفظ كلمة المرور</button></div>
     <div id="registerForm" class="hidden"><input type="text" id="regName" class="input-field" placeholder="الاسم"><input type="email" id="regEmail" class="input-field" placeholder="البريد"><input type="password" id="regPassword" class="input-field" placeholder="كلمة المرور"><button class="save-btn" id="doRegisterBtn">إنشاء حساب</button><button class="profile-btn-outline" id="showLoginBtn">لديك حساب؟ تسجيل دخول</button></div>
   </div>
 
@@ -1449,6 +1451,45 @@
       } else throw new Error("فشل إنشاء الحساب");
     } catch(e) { await showCustomAlert(e.message); }
   }
+  // ===== نسيت كلمة المرور =====
+  let recoveryMode = /type=recovery/.test(location.hash + location.search);
+  function showAuthForm(id) {
+    ['loginForm','registerForm','forgotForm','resetForm'].forEach(f => document.getElementById(f)?.classList.toggle('hidden', f !== id));
+  }
+  async function sendResetEmail(email) {
+    email = (email || '').trim();
+    if (!email) { await showCustomAlert('أدخل بريدك الإلكتروني'); return; }
+    const btn = document.getElementById('doForgotBtn');
+    btn.disabled = true;
+    try {
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) throw error;
+      await showCustomAlert('✅ تم إرسال رابط الاستعادة إلى بريدك. افتح الرسالة (وتحقق من البريد المزعج) واضغط على الرابط.');
+      showAuthForm('loginForm');
+    } catch (e) { await showCustomAlert(e.message); }
+    btn.disabled = false;
+  }
+  async function saveNewPassword(p1, p2) {
+    if (!p1 || p1.length < 6) { await showCustomAlert('كلمة المرور يجب ألا تقل عن 6 أحرف'); return; }
+    if (p1 !== p2) { await showCustomAlert('كلمتا المرور غير متطابقتين'); return; }
+    try {
+      const { error } = await supabaseClient.auth.updateUser({ password: p1 });
+      if (error) throw error;
+      recoveryMode = false;
+      history.replaceState(null, '', location.pathname);
+      await supabaseClient.auth.signOut();
+      localStorage.removeItem('dawha_current_user');
+      currentUser = null;
+      document.getElementById('newPassword').value = '';
+      document.getElementById('newPassword2').value = '';
+      showAuthForm('loginForm');
+      switchScreen('login');
+      await showCustomAlert('✅ تم تغيير كلمة المرور. سجّل الدخول بكلمتك الجديدة.');
+    } catch (e) { await showCustomAlert(e.message); }
+  }
+  supabaseClient.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY') { recoveryMode = true; switchScreen('login'); showAuthForm('resetForm'); }
+  });
   async function logout() {
     try { await disablePush(); } catch (e) {}
     await supabaseClient.auth.signOut();
@@ -1810,6 +1851,10 @@
   document.getElementById('doRegisterBtn')?.addEventListener('click', () => register(document.getElementById('regName').value, document.getElementById('regEmail').value, document.getElementById('regPassword').value));
   document.getElementById('showRegisterBtn')?.addEventListener('click',()=>{ document.getElementById('loginForm').classList.add('hidden'); document.getElementById('registerForm').classList.remove('hidden'); });
   document.getElementById('showLoginBtn')?.addEventListener('click',()=>{ document.getElementById('registerForm').classList.add('hidden'); document.getElementById('loginForm').classList.remove('hidden'); });
+  document.getElementById('showForgotBtn')?.addEventListener('click',()=>{ document.getElementById('forgotEmail').value = document.getElementById('loginEmail').value; showAuthForm('forgotForm'); });
+  document.getElementById('forgotBackBtn')?.addEventListener('click',()=>showAuthForm('loginForm'));
+  document.getElementById('doForgotBtn')?.addEventListener('click',()=>sendResetEmail(document.getElementById('forgotEmail').value));
+  document.getElementById('doResetBtn')?.addEventListener('click',()=>saveNewPassword(document.getElementById('newPassword').value, document.getElementById('newPassword2').value));
   document.getElementById('logoutBtn2')?.addEventListener('click', logout);
   document.getElementById('editProfileBtn')?.addEventListener('click',()=>switchScreen('editProfile'));
   document.getElementById('saveProfileBtn')?.addEventListener('click', async () => { if(currentUser){ let newName = document.getElementById('editUserName').value; await supabaseClient.auth.updateUser({ data: { name: newName } }); await showCustomAlert("تم التحديث"); switchScreen('profile'); } });
@@ -1917,6 +1962,8 @@
   updateSplashMessage();
 
   async function init() {
+    if (recoveryMode) { switchScreen('login'); showAuthForm('resetForm'); return; }
+    if (/error_code=otp_expired/.test(location.hash)) { history.replaceState(null, '', location.pathname); showCustomAlert('انتهت صلاحية الرابط. اطلب رابطاً جديداً من "نسيت كلمة المرور".'); }
     let stored = localStorage.getItem('dawha_current_user');
     if(stored) {
       let { data: { session } } = await supabaseClient.auth.getSession();
