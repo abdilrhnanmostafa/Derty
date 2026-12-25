@@ -2018,5 +2018,57 @@
   }
   init();
 </script>
+<!-- ===== منع تحديد ونسخ النصوص + تنبيه ضعف الإنترنت ===== -->
+<style>
+  body, body * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }
+  body input, body textarea, body [contenteditable="true"] { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+</style>
+<script>
+(() => {
+  const editable = t => !!(t && (t.nodeType === 1 ? t : t.parentElement)?.closest('input, textarea, [contenteditable="true"]'));
+  ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(type =>
+    document.addEventListener(type, e => { if (!editable(e.target)) e.preventDefault(); }, true));
+
+  const PING_URL = 'https://pxgrawollyqwixgupnrx.supabase.co/auth/v1/health';
+  const SLOW_MS = 6000;
+  let box = null, dismissed = false, checking = false;
+
+  function showWeak() {
+    if (box || dismissed) return;
+    box = document.createElement('div');
+    box.className = 'custom-alert-overlay';
+    box.style.zIndex = '100000';
+    box.innerHTML = `<div class="custom-alert" role="alertdialog" dir="rtl">
+      <i class="fas fa-wifi" style="font-size:2rem; color:#d4af37; margin-bottom:10px;"></i>
+      <p style="margin:10px 0; font-weight:bold;">اتصال الإنترنت الخاص بك ضعيف</p>
+      <button class="custom-alert-btn">حسنًا</button>
+    </div>`;
+    box.querySelector('button').addEventListener('click', () => { dismissed = true; box.remove(); box = null; });
+    document.body.appendChild(box);
+  }
+  function recovered() { dismissed = false; box?.remove(); box = null; }
+
+  async function checkConnection() {
+    if (checking || document.hidden) return;
+    if (!navigator.onLine) return showWeak();
+    if (/2g$/.test(navigator.connection?.effectiveType || '')) return showWeak();
+    checking = true;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), SLOW_MS);
+    try {
+      await fetch(PING_URL, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      recovered();
+    } catch (e) { showWeak(); }
+    finally { clearTimeout(timer); checking = false; }
+  }
+
+  window.addEventListener('offline', showWeak);
+  window.addEventListener('online', checkConnection);
+  navigator.connection?.addEventListener?.('change', checkConnection);
+  document.addEventListener('visibilitychange', checkConnection);
+  setInterval(checkConnection, 30000);
+  setTimeout(checkConnection, 2000);
+})();
+</script>
 </body>
 </html>
