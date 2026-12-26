@@ -487,7 +487,7 @@
       <div class="q-tools">
         <button class="q-btn play" id="quranPlay" aria-label="تشغيل التلاوة"><i class="fas fa-play"></i></button>
         <select id="quranReciter" aria-label="القارئ">
-          <option value="ar.alafasy">مشاري العفاسي</option>
+          <option value="ar.ahmedajamy">أحمد العجمي</option>
           <option value="ar.husary">محمود خليل الحصري</option>
           <option value="ar.minshawi">محمد صديق المنشاوي</option>
         </select>
@@ -1559,6 +1559,8 @@
     let cur = 0, ayahs = [], idx = 0, loadId = 0;
     let size = parseFloat(get('dawha_quran_size')) || 1.45;
     const audio = new Audio();
+    const AJMI = ['128/ar.ahmedajamy', '64/ar.ahmedajamy', '128/ar.ajamy'];
+    let ajmiSrc = 0;
 
     async function fetchJson(url) {
       let cache = null;
@@ -1621,10 +1623,13 @@
       if (!ayahs.length) return;
       mark(i, true);
       const global = COUNTS.slice(0, cur-1).reduce((x, y) => x + y, 0) + i + 1;
-      audio.src = `https://cdn.islamic.network/quran/audio/128/${$('quranReciter').value}/${global}.mp3`;
+      const reciter = $('quranReciter').value, ajmi = reciter === 'ar.ahmedajamy';
+      audio.src = `https://cdn.islamic.network/quran/audio/${ajmi ? AJMI[ajmiSrc] : '128/' + reciter}/${global}.mp3`;
       icon(true);
       audio.play().catch(e => {
         if (e.name === 'AbortError') return;
+        // جرّب المصدر البديل لتلاوة العجمي قبل إظهار رسالة الخطأ
+        if (ajmi && e.name === 'NotSupportedError' && ajmiSrc < AJMI.length - 1) { ajmiSrc++; play(i); return; }
         stop(); showCustomAlert('تعذر تشغيل التلاوة، تأكد من اتصالك بالإنترنت');
       });
     }
@@ -1665,8 +1670,8 @@
       renderList();
     }
 
-    $('quranReciter').value = get('dawha_quran_reciter') || 'ar.alafasy';
-    if (!$('quranReciter').value) $('quranReciter').value = 'ar.alafasy';
+    $('quranReciter').value = get('dawha_quran_reciter') || 'ar.ahmedajamy';
+    if (!$('quranReciter').value) $('quranReciter').value = 'ar.ahmedajamy';
     $('quranReciter').addEventListener('change', e => { set('dawha_quran_reciter', e.target.value); if (audio.getAttribute('src')) { const was = !audio.paused; stop(); if (was) play(idx); } });
     $('quranSearch').addEventListener('input', renderList);
     $('quranList').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) open(+b.dataset.s); });
